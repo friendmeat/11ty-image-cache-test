@@ -18,13 +18,13 @@ jobs:
         with:
           node-version: latest
           cache: 'pnpm' 
-      - name: Eleventy Cache
-        uses: actions/cache@v4
-        with:
-          key: ${{ runner.os }}-eleventy-fetch-cache
-          path: |
-            .cache
       - run: |
           pnpm install 
           pnpm run build
 
+      - name: Deploy to Neocities
+        uses: bcomnes/deploy-to-neocities@v3
+        with: 
+          api_key: ${{ secrest.NEOCITIES_API_TOKEN }}
+          cleanup: true
+          dist_dir: _site
