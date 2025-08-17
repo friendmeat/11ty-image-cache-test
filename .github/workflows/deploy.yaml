@@ -1,0 +1,30 @@
+name: Deploy
+
+on:
+  push:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy: 
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4.1.0
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: latest
+          cache: 'pnpm' 
+      - name: Eleventy Cache
+        uses: actions/cache@v4
+        with:
+          key: ${{ runner.os }}-eleventy-fetch-cache
+          path: |
+            .cache
+      - run: |
+          pnpm install 
+          pnpm run build
+
